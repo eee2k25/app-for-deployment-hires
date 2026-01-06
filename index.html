@@ -135,7 +135,6 @@
 <body class="theme-blue">
 
     <div id="app-container">
-        <!-- Header -->
         <header class="glass z-20 px-6 py-4 flex justify-between items-center sticky top-0">
             <div>
                 <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
@@ -154,12 +153,9 @@
             </div>
         </header>
 
-        <!-- Main Content -->
         <main id="content-area" class="px-4 py-4 space-y-4">
-            <!-- Content injected by JS -->
-        </main>
+            </main>
 
-        <!-- Bottom Navigation -->
         <nav class="glass absolute bottom-0 w-full pb-safe pt-2 px-6 pb-4 flex justify-between items-center z-30 rounded-t-2xl border-t border-slate-700">
             <button onclick="navigateTo('dashboard')" class="nav-btn active flex flex-col items-center gap-1 text-cyan-400 transition-colors">
                 <i class="fa-solid fa-chart-pie text-xl"></i>
@@ -184,7 +180,6 @@
             </button>
         </nav>
 
-        <!-- Action Menu Overlay -->
         <div id="action-menu" class="fixed inset-0 bg-black/80 z-40 hidden flex items-end justify-center pb-24 px-4 backdrop-blur-sm">
             <div class="w-full max-w-[440px] glass-card p-6 transform transition-all translate-y-full opacity-0" id="action-sheet">
                 <h3 class="text-lg font-bold mb-4">Quick Controls</h3>
@@ -210,7 +205,6 @@
         </div>
     </div>
 
-    <!-- Application Logic -->
     <script>
         // --- State Management ---
         const state = {
@@ -397,9 +391,12 @@
         async function fetchWeather() {
             try {
                 // Using Open-Meteo API
-                // Defaulting to Berlin for demo, but would use geolocation in production
-                const lat = 52.52;
-                const lon = 13.41;
+                // COORDINATES UPDATE: Mangalpalle/Hyderabad area
+                // Lat: 17°12'22.9"N -> 17.2064
+                // Lon: 78°36'04.1"E -> 78.6011
+                const lat = 17.2064;
+                const lon = 78.6011;
+                
                 const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,is_day,precipitation,cloud_cover,wind_speed_10m,direct_radiation`;
                 
                 const response = await fetch(url);
@@ -482,7 +479,6 @@
         function renderDashboard(container) {
             container.innerHTML = `
                 <div id="dash-view" class="space-y-4 fade-in">
-                    <!-- Battery Status Card -->
                     <div class="glass-card p-5 relative overflow-hidden">
                         <div class="absolute top-0 right-0 p-4 opacity-10">
                             <i class="fa-solid fa-battery-full text-8xl"></i>
@@ -500,15 +496,12 @@
                             </div>
                         </div>
                         
-                        <!-- Battery Bar -->
                         <div class="w-full bg-slate-700 h-3 rounded-full overflow-hidden mt-2">
                             <div id="batt-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
 
-                    <!-- Power Flow Grid -->
                     <div class="grid grid-cols-2 gap-3">
-                        <!-- Solar -->
                         <div class="glass-card p-4 flex flex-col items-center justify-center relative">
                             <div class="absolute top-2 left-3 text-xs text-slate-400 flex items-center gap-1">
                                 <i class="fa-solid fa-sun text-yellow-500"></i> Solar
@@ -525,7 +518,6 @@
                             </div>
                         </div>
 
-                        <!-- Wind -->
                         <div class="glass-card p-4 flex flex-col items-center justify-center relative">
                             <div class="absolute top-2 left-3 text-xs text-slate-400 flex items-center gap-1">
                                 <i class="fa-solid fa-wind text-blue-400"></i> Wind
@@ -543,12 +535,10 @@
                         </div>
                     </div>
 
-                    <!-- Consumption -->
                     <div class="glass-card p-4">
                         <h3 class="text-xs font-semibold text-slate-400 mb-3 uppercase tracking-wide">Consumption</h3>
                         
                         <div class="space-y-4">
-                            <!-- AC Load -->
                             <div>
                                 <div class="flex justify-between text-sm mb-1">
                                     <span class="flex items-center gap-2"><i class="fa-solid fa-plug text-green-400"></i> AC Load (Inverter)</span>
@@ -559,7 +549,6 @@
                                 </div>
                             </div>
 
-                            <!-- DC Load -->
                             <div>
                                 <div class="flex justify-between text-sm mb-1">
                                     <span class="flex items-center gap-2"><i class="fa-solid fa-car-battery text-purple-400"></i> DC Load</span>
@@ -572,7 +561,6 @@
                         </div>
                     </div>
                     
-                    <!-- Quick Alert Area -->
                     <div id="alert-area" class="hidden glass-card border-l-4 border-red-500 p-3 bg-red-500/10">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-triangle-exclamation text-red-500"></i>
@@ -679,7 +667,6 @@
                     <div class="glass-card p-4">
                          <h3 class="text-sm font-semibold mb-3">Generation Forecast (Next 24h)</h3>
                          <div class="flex items-end gap-1 h-24 mt-2">
-                            <!-- Fake bars for forecast -->
                             <div class="bg-yellow-500/20 w-full rounded-t" style="height: 10%"></div>
                             <div class="bg-yellow-500/20 w-full rounded-t" style="height: 0%"></div>
                             <div class="bg-yellow-500/30 w-full rounded-t" style="height: 0%"></div>
@@ -823,7 +810,6 @@
                 <div class="space-y-6 fade-in">
                     <h2 class="text-xl font-bold">Configuration</h2>
                     
-                    <!-- Power Priorities -->
                     <div class="glass-card p-4">
                         <h3 class="text-sm font-semibold mb-4">Generation Priority</h3>
                         <div class="flex bg-slate-800 rounded-lg p-1">
@@ -836,7 +822,6 @@
                         </p>
                     </div>
 
-                    <!-- Theme Selector -->
                     <div class="glass-card p-4">
                         <h3 class="text-sm font-semibold mb-4">App Theme</h3>
                         <div class="flex gap-3">
@@ -846,7 +831,6 @@
                         </div>
                     </div>
 
-                    <!-- Test Controls -->
                     <div class="glass-card p-4">
                         <h3 class="text-sm font-semibold mb-4">Simulation Controls</h3>
                         <div class="flex items-center justify-between py-2 border-b border-slate-700/50">
